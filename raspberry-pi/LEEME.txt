@@ -1,0 +1,18 @@
+OAN ENERGY MONITOR 1.7.0-pi.1 / RASPBERRY PI EDITION
+CD3OTG / Onsite Adventure Network
+
+README.md: guia de instalacion y operacion completa en espanol.
+README.en.md: English setup.
+1. Copie y extraiga el ZIP en la Raspberry Pi (OS Lite 64 bit recomendado).
+2. sudo apt install python3-venv python3-pip unzip
+3. bash instalar_pi.sh
+4. ./oan.sh setup
+5. ./oan.sh run --prompt
+6. En otra terminal SSH: ./oan.sh detected / list / add --key ...
+7. ./oan.sh web para iniciar visor privado; use Tailscale Serve o tunel SSH.
+8. Para reinicio automatico: detenga los procesos de prueba y ejecute
+   ./oan.sh credentials, ./oan.sh check, ./instalar_servicios.sh
+
+El archivo de credenciales para arranque automatico es opcional, no cifrado
+y con permisos restrictivos 0600. No se comparte ni se sirve por la web.
+No instale sobre la carpeta de su version estable; preserve sus datos.

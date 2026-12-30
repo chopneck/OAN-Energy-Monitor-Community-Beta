@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>OAN Energy Monitor · Visor remoto</title>
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/dashboard.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <img class="logo" src="/assets/logo.png" alt="OAN">
+    <div><h1>OAN Energy Monitor</h1><p>Community Edition · Telemetría de repetidores MeshCore</p></div>
+  </div>
+  <span class="read-only">Solo lectura</span>
+</header>
+<main>
+  <div id="network-error" class="notice error" role="alert" hidden></div>
+  <section class="station" aria-labelledby="station-heading">
+    <div class="station-primary">
+      <div class="station-label" id="station-heading">Estación de monitorización</div>
+      <div class="station-status"><span id="station-dot" class="dot neutral"></span><strong id="station-state">Conectando al visor…</strong></div>
+      <p id="station-detail">Esperando estado del programa.</p>
+    </div>
+    <div class="station-cell"><span>Última respuesta registrada</span><strong id="last-response">—</strong><small id="response-age">—</small></div>
+    <div class="station-cell"><span>Intervalo configurado</span><strong id="interval">—</strong><small>por repetidor</small></div>
+    <button class="outline" id="refresh" type="button">Actualizar vista</button>
+  </section>
+  <section class="stats" aria-label="Resumen de la red">
+    <article><div class="stat-label">Repetidores</div><strong id="count-total">—</strong><span id="count-total-sub">Configurados</span></article>
+    <article><div class="stat-label">Con respuesta registrada</div><strong id="count-ok" class="positive">—</strong><span>Según el registro</span></article>
+    <article><div class="stat-label">Sin respuesta reciente</div><strong id="count-warning" class="negative">—</strong><span>Incluye no confirmados</span></article>
+    <article><div class="stat-label">Alertas activas</div><strong id="count-alerts">—</strong><span>Según límites configurados</span></article>
+  </section>
+  <section class="panel" aria-labelledby="nodes-title">
+    <div class="section-head"><div><h2 id="nodes-title">Repetidores monitorizados</h2><p>Últimos valores válidos, aunque una consulta posterior no responda.</p></div><span id="update-label" class="subtle">Sin actualizar</span></div>
+    <div class="table-wrap">
+      <table class="nodes"><thead><tr><th>Repetidor</th><th>Batería (V)</th><th>Temp. (°C)</th><th>Última respuesta</th><th>Último intento</th><th>Ruta</th><th>Disponibilidad</th><th>Alertas</th></tr></thead><tbody id="nodes-body"></tbody></table>
+      <div id="empty-nodes" class="empty-state" hidden>No hay repetidores configurados o todavía no existe registro.</div>
+    </div>
+    <div class="footnote">* Lectura conservada de una consulta anterior. Los saltos describen la ruta guardada, no una traza en tiempo real.</div>
+  </section>
+  <section class="panel history" aria-labelledby="history-title">
+    <div class="section-head history-head"><div><h2 id="history-title">Historial energético</h2><p id="history-subtitle">Selecciona un repetidor.</p></div>
+    <div class="controls"><label>Repetidor<select id="node-select" aria-label="Seleccionar repetidor"></select></label><label>Período<select id="days-select" aria-label="Período de historial"><option value="1">24 horas</option><option value="7" selected>7 días</option><option value="30">30 días</option><option value="90">90 días</option><option value="365">365 días</option></select></label></div></div>
+    <div id="history-error" class="notice error" role="alert" hidden></div>
+    <div class="charts">
+     <article class="chart-panel"><div class="chart-title"><span class="legend voltage"></span><h3>Voltaje de batería</h3></div><p class="range" id="voltage-range">—</p><canvas id="voltage-chart" role="img" aria-label="Gráfico histórico del voltaje de batería"></canvas></article>
+     <article class="chart-panel"><div class="chart-title"><span class="legend temperature"></span><h3>Temperatura reportada</h3></div><p class="range" id="temperature-range">—</p><canvas id="temperature-chart" role="img" aria-label="Gráfico histórico de temperatura reportada"></canvas></article>
+    </div>
+    <p class="footnote" id="history-note">Los vacíos de medición no se rellenan. Horas según el dispositivo; las alertas textuales usan la hora del PC monitor.</p>
+  </section>
+  <section class="panel alerts-panel" aria-labelledby="alerts-title"><div class="section-head"><h2 id="alerts-title">Alertas</h2></div><div id="alert-list" class="alert-list"></div><p class="footnote">Las alertas son calculadas desde el último registro; una falta de comunicación no demuestra que un repetidor esté averiado.</p></section>
+</main>
+<footer>OnSite Adventure Network · OAN Energy Monitor 1.7 Pi · Visor privado · Recarga automática cada 30 s</footer>
+</body>
+</html>

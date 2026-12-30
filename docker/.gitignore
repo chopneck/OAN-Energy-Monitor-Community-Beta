@@ -1,0 +1,39 @@
+# Private station data and output
+/datos/
+/exports/
+/exportaciones/
+*.csv
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+config.json
+estado_web.json
+.env
+.env.*
+*.pem
+*.key
+# Local Python environment, cache and packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+test-results.txt
+# Local system files
+.DS_Store
+Thumbs.db
+*.sock
+credentials.json
+repetidores_detectados.json
+control_queue.json
+control_session.json
+*.lock
+/secrets/
+!.env.example

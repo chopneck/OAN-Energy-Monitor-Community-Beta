@@ -1,0 +1,24 @@
+OAN ENERGY MONITOR 1.7.0-docker.1 / DOCKER COMPOSE EDITION
+CD3OTG / Onsite Adventure Network
+
+README.md: instalacion, USB/BLE, Tailscale y operacion completa en espanol.
+README.en.md: English setup.
+
+Instale Docker Engine 28+ y Docker Compose v2 en Linux de 64 bits.
+Extraiga el ZIP en carpeta nueva. USB: use su dispositivo real.
+  bash preparar_docker.sh /dev/ttyACM0
+  docker compose config
+  docker compose build
+  docker compose run --rm --no-deps monitor setup
+  docker compose run --rm --no-deps monitor credentials
+  docker compose run --rm --no-deps monitor check
+  docker compose up -d
+  docker compose ps
+  docker compose logs -f monitor
+
+Para BLE experimental: bash preparar_docker.sh --ble
+No ejecute dos colectores sobre un companion.
+Visor privado: localhost:8765 del host, Tailscale Serve o tunel SSH.
+Los datos/secretos viven fuera de la imagen. No publique datos/, secrets/ o .env.
+Para no guardar credenciales utilice run --prompt (vea README).
+Esta edicion requiere validacion real en Docker/ARM; no incluye imagen preconstruida.

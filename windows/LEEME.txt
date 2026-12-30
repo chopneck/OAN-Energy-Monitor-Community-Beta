@@ -1,0 +1,20 @@
+OAN ENERGY MONITOR 1.7.0 - COMMUNITY EDITION
+Patricio Cabané Toledo / CD3OTG / OAN
+
+1. Extraiga todos los archivos en una carpeta con permisos de escritura.
+2. Instale Python 3.10 o superior con Tcl/Tk y el lanzador py.
+3. Ejecute INSTALAR_WINDOWS.bat.
+4. Ejecute INICIAR_WINDOWS.bat.
+5. Guarde el perfil de radio en el asistente.
+6. Busque su companion USB o Bluetooth, configure intervalo y contraseña, e inicie.
+7. Use RPT detectados para seleccionar solo sus repetidores autorizados.
+8. Opcional: ejecute INICIAR_WEB.bat para ver el registro en el navegador.
+
+Para más detalles, abra README.md (español) o README.en.md (English).
+Para mantener su instalación 1.6, siga las instrucciones de actualización.
+El ZIP de comunidad no incluye información privada de estaciones reales.
+No publique la carpeta datos/, registros CSV ni contraseñas.
+El acceso remoto se realiza de forma privada con Tailscale Serve, no Funnel.
+
+English: extract the ZIP, install Python 3.10+, run INSTALAR_WINDOWS.bat,
+then INICIAR_WINDOWS.bat. See README.en.md for setup and private web access.

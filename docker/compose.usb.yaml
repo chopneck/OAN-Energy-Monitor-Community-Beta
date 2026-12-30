@@ -1,0 +1,9 @@
+services:
+  monitor:
+    environment:
+      OAN_TRANSPORT: USB
+      OAN_CONTAINER_USB_DEVICE: /dev/oan-radio
+    devices:
+      - "${OAN_USB_DEVICE:?select a device using preparar_docker.sh}:/dev/oan-radio:rw"
+    group_add:
+      - "${OAN_SERIAL_GID:?run preparar_docker.sh}"

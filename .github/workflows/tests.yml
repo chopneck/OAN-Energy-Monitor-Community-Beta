@@ -1,0 +1,66 @@
+name: OAN Community regression and Docker smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.14']
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest PRUEBAS PRUEBAS_WEB PRUEBAS_COMMUNITY -v
+  raspberry-pi:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: raspberry-pi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest PRUEBAS_PI PRUEBAS_WEB PRUEBAS_COMMUNITY -v
+  docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest PRUEBAS_DOCKER PRUEBAS_PI PRUEBAS_WEB PRUEBAS_COMMUNITY -v
+      - name: Compose config, native image build and HTTP smoke test
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          export OAN_UID="$(id -u)" OAN_GID="$(id -g)" OAN_SERIAL_GID="$(id -g)"
+          export OAN_USB_DEVICE=/dev/null OAN_WEB_PORT=8765
+          mkdir -p datos secrets
+          chmod 700 datos secrets
+          docker compose -f compose.yaml -f compose.usb.yaml config --quiet
+          docker compose -f compose.yaml -f compose.ble.yaml config --quiet
+          docker compose -f compose.yaml build
+          trap 'docker compose -f compose.yaml down' EXIT
+          docker compose -f compose.yaml run --rm --no-deps --entrypoint python monitor -c "import meshcore, serial, bleak, sqlite3, oan_pi, visor_web"
+          docker compose -f compose.yaml up --no-build -d web
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8765/api/overview > /tmp/oan-overview.json; then
+              break
+            fi
+            sleep 1
+          done
+          python -c "import json; assert json.load(open('/tmp/oan-overview.json'))['nodes'] == []"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8765/api/overview)" = 405

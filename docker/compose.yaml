@@ -1,0 +1,75 @@
+# Run preparar_docker.sh first; it picks the appropriate hardware override.
+x-oan-common: &oan-common
+  image: oan-energy-monitor:1.7.0-docker.1
+  build:
+    context: .
+    dockerfile: Dockerfile
+  user: "${OAN_UID:?run preparar_docker.sh}:${OAN_GID:?run preparar_docker.sh}"
+  init: true
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  environment:
+    TZ: "${OAN_TZ:-UTC}"
+    PYTHONUNBUFFERED: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+  monitor:
+    <<: *oan-common
+    entrypoint: ["python", "-u", "oan_pi.py"]
+    command: ["run"]
+    environment:
+      TZ: "${OAN_TZ:-UTC}"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      OAN_CREDENTIALS_FILE: /run/oan-secrets/credentials.json
+    network_mode: none
+    stop_grace_period: 8m
+    volumes:
+      - type: bind
+        source: ./datos
+        target: /app/datos
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./secrets
+        target: /run/oan-secrets
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py", "monitor"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  web:
+    <<: *oan-common
+    entrypoint: ["python", "-u", "visor_web.py"]
+    command: ["--bind", "0.0.0.0", "--port", "8765"]
+    ports:
+      - "127.0.0.1:${OAN_WEB_PORT:-8765}:8765"
+    volumes:
+      - type: bind
+        source: ./datos
+        target: /app/datos
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py", "web"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
