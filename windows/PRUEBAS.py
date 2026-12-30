@@ -1,6 +1,7 @@
 """Tests with a synthetic transport and temporary DB; does not transmit."""
 import asyncio
 import copy
+from contextlib import closing
 import datetime as dt
 import queue
 import tempfile
@@ -50,6 +51,31 @@ class Tests(unittest.TestCase):
                 with app.db_open() as con:
                     self.assertEqual(con.execute("SELECT voltaje_V FROM samples").fetchone()[0],4.027)
         finally:app.DATA,app.DB=old_data,old_db
+    def test_database_handle_closed_after_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data=Path(tmp); db=data/"test.sqlite"
+            with patch.object(app,"DATA",data),patch.object(app,"DB",db):
+                with app.db_open() as con:
+                    con.execute("INSERT INTO samples(nodo) VALUES(?)",("RPT Test",))
+                with self.assertRaises(sqlite3.ProgrammingError):
+                    con.execute("SELECT 1")
+                with app.db_open() as reopened:
+                    self.assertEqual(reopened.execute("SELECT nodo FROM samples").fetchone()[0],"RPT Test")
+                db.unlink()
+    def test_database_rollback_and_close_on_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data=Path(tmp); db=data/"test.sqlite"
+            with patch.object(app,"DATA",data),patch.object(app,"DB",db):
+                with self.assertRaisesRegex(RuntimeError,"rollback test"):
+                    with app.db_open() as con:
+                        con.execute("INSERT INTO samples(nodo) VALUES(?)",("RPT Test",))
+                        raise RuntimeError("rollback test")
+                with self.assertRaises(sqlite3.ProgrammingError):
+                    con.execute("SELECT 1")
+                with app.db_open() as reopened:
+                    self.assertEqual(reopened.execute("SELECT COUNT(*) FROM samples").fetchone()[0],0)
+                db.unlink()
+
 class RegressionTests(unittest.TestCase):
     def test_exact_sync_return_shapes(self):
         full="cdcdcdcdcdcdcdcd"+"a"*48
@@ -94,7 +120,7 @@ class TransportTests(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 app.DATA=Path(tmp);app.DB=app.DATA/"test.sqlite"
-                with sqlite3.connect(app.DB) as con:
+                with closing(sqlite3.connect(app.DB)) as con, con:
                     con.execute("CREATE TABLE samples(id INTEGER PRIMARY KEY, nodo TEXT, fecha_utc TEXT, voltaje_V REAL)")
                     con.execute("INSERT INTO samples(nodo,fecha_utc,voltaje_V) VALUES('RPT Test A','2026-12-26',4.063)")
                 with app.db_open() as con:

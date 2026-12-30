@@ -13,7 +13,7 @@ git init
 git add .
 git status
 git diff --cached --stat
-git commit -m "OAN Energy Monitor 1.7.0 Community Edition"
+git commit -m "OAN Energy Monitor 1.7.1 Community Edition"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/oan-energy-monitor.git
 git push -u origin main
@@ -22,7 +22,7 @@ git push -u origin main
    Sustituya TU_USUARIO por su cuenta. Autentíquese mediante el mecanismo de Git/GitHub que use normalmente, no ponga tokens en el código ni comandos compartidos. Los comandos asumen un repositorio remoto vacío. Si el ZIP se sube mediante web, incluya los archivos ocultos y compruebe el workflow en la pestaña Actions.
 
 6. Revise que las pruebas de Actions se ejecuten correctamente. Tras validación en Windows y aprobación de la licencia y del logo, haga público el repositorio si desea distribuir el código.
-7. En **Releases → Draft a new release**, cree la etiqueta `v1.7.0`, título **OAN Energy Monitor 1.7.0 — Community Edition**, añada los cambios de CHANGELOG.md y adjunte el ZIP limpio de la versión como archivo descargable. Si no se han hecho pruebas reales de la edición, marque la publicación como pre-release.
+7. En **Releases → Draft a new release**, cree la etiqueta `v1.7.1`, título **OAN Energy Monitor 1.7.1 — Community Edition**, añada los cambios de CHANGELOG.md y adjunte el ZIP limpio de la versión como archivo descargable. Si no se han hecho pruebas reales de la edición, marque la publicación como pre-release.
 8. Comparta el enlace de la publicación, no el de su visor privado. Use Issues para recibir sugerencias y reportes de la comunidad.
 
 Documentación de GitHub:

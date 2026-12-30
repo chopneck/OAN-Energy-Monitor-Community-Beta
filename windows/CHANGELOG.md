@@ -1,5 +1,11 @@
 # Changelog / Registro de cambios
 
+## 1.7.1 — Windows Community beta
+
+- Close SQLite connections deterministically after commit or rollback, including on exceptions. Fix Windows CI errors when temporary databases are removed.
+- Close the direct SQLite handle in the migration test.
+- Add two regression tests for handle closure, commit and rollback. Windows CI revalidation and actual-radio validation remain pending.
+
 ## 1.7.0 — Community Edition
 
 - New clean-install defaults: no monitored repeaters, saved endpoint or station-specific credentials.

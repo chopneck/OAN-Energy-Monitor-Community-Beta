@@ -1,4 +1,4 @@
-# OAN Energy Monitor · Community Edition 1.7.0
+# OAN Energy Monitor · Community Edition 1.7.1
 
 [Español](README.md) · [Changelog](CHANGELOG.md)
 
@@ -67,6 +67,6 @@ To upgrade from 1.6, stop both the old collector and viewer, back up `datos/`, e
 .\.venv\Scripts\python.exe -m unittest PRUEBAS PRUEBAS_WEB PRUEBAS_COMMUNITY -v
 ```
 
-The 58 automated synthetic tests cover transport simulation, decoding, route recovery, discovery, alerts, local persistence, read-only HTTP, privacy and regional configuration. They do not measure RF or test actual devices. GitHub Actions is included for future Windows runs. Linux/macOS hardware compatibility is not yet validated. This utility is not a substitute for hardware battery safeguards or a safety-critical monitoring system.
+The 60 automated synthetic tests cover transport simulation, decoding, route recovery, discovery, alerts, local persistence, read-only HTTP, privacy and regional configuration. They do not measure RF or test actual devices. GitHub Actions is included to verify Python 3.12 and 3.14 on Windows. Linux/macOS hardware compatibility is not yet validated. This utility is not a substitute for hardware battery safeguards or a safety-critical monitoring system.
 
 Source and documentation: [MIT](LICENSE). The [OAN logo and identity](BRANDING.md) are separate. See [third-party dependencies](THIRD_PARTY.md) and [contribution guidelines](CONTRIBUTING.md). The Windows installer is a batch script, not a standalone executable.

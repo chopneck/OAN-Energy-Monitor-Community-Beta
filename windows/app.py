@@ -1,6 +1,7 @@
 """OAN Energy Monitor: local USB/BLE MeshCore repeater logger."""
 import asyncio
 import csv
+from contextlib import closing, contextmanager
 import datetime as dt
 import json
 import math
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "datos"
 CONFIG = DATA / "config.json"
 DB = DATA / "telemetria.sqlite3"
-VERSION = "1.7.0"
+VERSION = "1.7.1"
 DEFAULT_NODES = []
 REQUEST_TIMEOUT = 60
 RADIO_FIELDS = ("radio_freq", "radio_bw", "radio_sf", "radio_cr")
@@ -112,25 +113,27 @@ def config_save(cfg):
     tmp.write_text(json.dumps({k:v for k,v in cfg.items() if k in DEFAULT}, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(CONFIG)
 
+@contextmanager
 def db_open():
+    """Commit or roll back the transaction, then always close the handle."""
     DATA.mkdir(exist_ok=True)
-    con = sqlite3.connect(DB, timeout=10)
-    con.row_factory = sqlite3.Row
-    con.execute("""CREATE TABLE IF NOT EXISTS samples (
-       id INTEGER PRIMARY KEY, fecha_utc TEXT, nodo TEXT, clave TEXT, resultado TEXT,
-       voltaje_V REAL, temperatura_C REAL, uptime_s INTEGER, rx INTEGER, tx INTEGER,
-       noise_dBm REAL, rssi_dBm REAL, snr_dB REAL, rx_errors INTEGER, tx_queue INTEGER,
-       status_json TEXT, telemetry_json TEXT, detalle TEXT, gateway TEXT, gateway_key TEXT, transporte TEXT, endpoint TEXT, ruta_inicial TEXT, saltos_inicial INTEGER, ruta_final TEXT, saltos_final INTEGER, recuperacion_ruta TEXT, intentos INTEGER)""")
-    existing = {row[1] for row in con.execute("PRAGMA table_info(samples)")}
-    for column, kind in (("gateway","TEXT"),("gateway_key","TEXT"),("transporte","TEXT"),("endpoint","TEXT"),
-                         ("ruta_inicial","TEXT"),("saltos_inicial","INTEGER"),("ruta_final","TEXT"),("saltos_final","INTEGER"),
-                         ("recuperacion_ruta","TEXT"),("intentos","INTEGER")):
-        if column not in existing:
-            con.execute(f"ALTER TABLE samples ADD COLUMN {column} {kind}")
-    con.commit()
-    con.execute("CREATE INDEX IF NOT EXISTS samples_node_date ON samples(nodo, fecha_utc)")
-    con.execute("CREATE INDEX IF NOT EXISTS samples_node_id ON samples(nodo, id)")
-    return con
+    with closing(sqlite3.connect(DB, timeout=10)) as con, con:
+        con.row_factory = sqlite3.Row
+        con.execute("""CREATE TABLE IF NOT EXISTS samples (
+           id INTEGER PRIMARY KEY, fecha_utc TEXT, nodo TEXT, clave TEXT, resultado TEXT,
+           voltaje_V REAL, temperatura_C REAL, uptime_s INTEGER, rx INTEGER, tx INTEGER,
+           noise_dBm REAL, rssi_dBm REAL, snr_dB REAL, rx_errors INTEGER, tx_queue INTEGER,
+           status_json TEXT, telemetry_json TEXT, detalle TEXT, gateway TEXT, gateway_key TEXT, transporte TEXT, endpoint TEXT, ruta_inicial TEXT, saltos_inicial INTEGER, ruta_final TEXT, saltos_final INTEGER, recuperacion_ruta TEXT, intentos INTEGER)""")
+        existing = {row[1] for row in con.execute("PRAGMA table_info(samples)")}
+        for column, kind in (("gateway","TEXT"),("gateway_key","TEXT"),("transporte","TEXT"),("endpoint","TEXT"),
+                             ("ruta_inicial","TEXT"),("saltos_inicial","INTEGER"),("ruta_final","TEXT"),("saltos_final","INTEGER"),
+                             ("recuperacion_ruta","TEXT"),("intentos","INTEGER")):
+            if column not in existing:
+                con.execute(f"ALTER TABLE samples ADD COLUMN {column} {kind}")
+        con.commit()
+        con.execute("CREATE INDEX IF NOT EXISTS samples_node_date ON samples(nodo, fecha_utc)")
+        con.execute("CREATE INDEX IF NOT EXISTS samples_node_id ON samples(nodo, id)")
+        yield con
 
 def store_sample(sample):
     with db_open() as con:

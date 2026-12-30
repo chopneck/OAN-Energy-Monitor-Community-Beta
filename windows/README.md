@@ -1,4 +1,4 @@
-# OAN Energy Monitor · Community Edition 1.7.0
+# OAN Energy Monitor · Community Edition 1.7.1
 
 [English documentation](README.en.md) · [Publicación en GitHub](PUBLICAR_GITHUB.md) · [Cambios](CHANGELOG.md)
 
@@ -96,7 +96,7 @@ Referencia oficial: [Tailscale Serve](https://tailscale.com/docs/reference/tails
 .\.venv\Scripts\python.exe -m unittest PRUEBAS PRUEBAS_WEB PRUEBAS_COMMUNITY -v
 ```
 
-58 pruebas sintéticas cubren decodificación, transporte simulado, rutas, descubrimiento, alertas, migración, privacidad del API y perfiles regionales. No transmiten LoRa ni necesitan claves reales. El flujo incluye CI de GitHub Actions para Windows; se ejecutará al publicar el repositorio. Este software no sustituye las comprobaciones de seguridad de sistemas críticos ni la supervisión de baterías con hardware apropiado.
+60 pruebas sintéticas cubren decodificación, transporte simulado, rutas, descubrimiento, alertas, migración, privacidad del API y perfiles regionales. No transmiten LoRa ni necesitan claves reales. El flujo incluye CI de GitHub Actions para Windows; permite verificar Python 3.12 y 3.14 en Windows. Este software no sustituye las comprobaciones de seguridad de sistemas críticos ni la supervisión de baterías con hardware apropiado.
 
 ## Licencia y contribuciones
 

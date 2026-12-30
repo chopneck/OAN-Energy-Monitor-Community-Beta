@@ -11,9 +11,9 @@ Monitor battery voltage, reported temperature, availability and network diagnost
 
 | Edition | Installation | Status |
 | --- | --- | --- |
-| Windows Community 1.7.0 | [Guide](windows/README.en.md) | Beta |
+| Windows Community 1.7.1 | [Guide](windows/README.en.md) | Beta |
 | Raspberry Pi 1.7.0-pi.1 | [Guide](raspberry-pi/README.en.md) | Pre-release, native ARM/hardware testing pending |
-| Docker 1.7.0-docker.1 | [Guide](docker/README.en.md) | Pre-release, actual Docker build/hardware testing pending |
+| Docker 1.7.0-docker.1 | [Guide](docker/README.en.md) | Pre-release, CI build and HTTP smoke test passed; hardware testing pending |
 
 Once published, the Releases section will offer the platform-specific ZIP packages. Choose one edition. The UI is currently Spanish; documentation is available in English and Spanish. The project targets USB/BLE companion firmware, with the correct preconfigured regional RF settings. The software does not change those settings or firmware.
 

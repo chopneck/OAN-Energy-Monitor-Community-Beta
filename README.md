@@ -13,9 +13,9 @@ OAN Energy Monitor permite supervisar repetidores propios o autorizados utilizan
 
 | Edición | Instalación | Estado |
 | --- | --- | --- |
-| **Windows Community 1.7.0** | [Guía](windows/README.md) | Beta: pruebas automatizadas |
+| **Windows Community 1.7.1** | [Guía](windows/README.md) | Beta: pruebas automatizadas |
 | **Raspberry Pi 1.7.0-pi.1** | [Guía](raspberry-pi/README.md) | Pre-release: pendiente validación ARM/USB/BLE real |
-| **Docker 1.7.0-docker.1** | [Guía](docker/README.md) | Pre-release: pendiente construcción y hardware reales |
+| **Docker 1.7.0-docker.1** | [Guía](docker/README.md) | Pre-release: build y smoke test HTTP en CI aprobados; pendiente hardware real |
 
 Después de publicar, los archivos ZIP de cada edición estarán en **Releases**. Descargue el archivo correspondiente a su plataforma y descomprímalo en una carpeta nueva. No es necesario descargar o instalar las tres ediciones.
 
@@ -37,7 +37,7 @@ Nunca incluya en un issue o pull request información privada de estaciones, con
 
 ## Estado del proyecto y contribuciones
 
-La versión 1.6 fue confirmada en una estación operativa Windows y mediante Tailscale desde un teléfono por el autor. Las tres ediciones 1.7 cuentan con pruebas automatizadas sintéticas. Aún no se consideran versiones finales: la edición comunitaria 1.7 necesita pruebas sobre hardware, la edición Raspberry Pi requiere validación ARM y la Docker requiere construcción real y acceso a dispositivos. Las pruebas no sustituyen una validación de terreno.
+La versión 1.6 fue confirmada en una estación operativa Windows y mediante Tailscale desde un teléfono por el autor. Las tres ediciones 1.7 cuentan con pruebas automatizadas sintéticas. Aún no se consideran versiones finales: la edición comunitaria 1.7 necesita pruebas sobre hardware, la edición Raspberry Pi requiere validación ARM y la Docker ya pasó la construcción y el smoke test HTTP en CI Linux, pero requiere validación con dispositivos reales. Las pruebas no sustituyen una validación de terreno.
 
 Las tres carpetas contienen las ediciones originales, con sus propias instrucciones y tests. Se preservan separadas para no alterar el código de los paquetes ya generados; una consolidación del núcleo compartido será una mejora futura.
 

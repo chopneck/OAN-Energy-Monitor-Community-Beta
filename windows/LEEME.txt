@@ -1,4 +1,4 @@
-OAN ENERGY MONITOR 1.7.0 - COMMUNITY EDITION
+OAN ENERGY MONITOR 1.7.1 - COMMUNITY EDITION
 Patricio Cabané Toledo / CD3OTG / OAN
 
 1. Extraiga todos los archivos en una carpeta con permisos de escritura.
